@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent: #6d55bd;
+  --color-accent-strong: #4a3e8a;
+  --color-brand: #8d6fde;
+  --color-accent-contrast: #ffffff;
+  --color-accent-muted: #d9cffa;
+  --color-accent-soft: #ebe5ff;
+  --color-accent-subtle: #f7f5ff;
+  --color-border-focus: #a28ae5;
+  --color-secondary: #f0883e;
+  --color-secondary-soft: #ffc387;
+  --color-ink: #100f12;
+  --color-muted: #65646e;
+  --color-muted-strong: #535862;
+  --color-muted-on-dark: #eaeaea;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fafafa;
+  --color-surface-card: #fbfaff;
+  --color-surface-warm: #fce7da;
+  --color-surface-warm-light: #fdf2eb;
+  --color-surface-purple-dark: #302650;
+  --color-border: #d2d2d5;
+  --color-border-subtle: #f0f0f0;
+  --color-danger: #c62424;
+  --color-glass-white: rgba(255, 255, 255, 0.9);
+  --color-ui-night: #110d1f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  }
+}
+
+/* Signature Rootly Dawn Hero Gradient */
+.bg-dawn-gradient {
+  background: linear-gradient(
+    180deg,
+    #2d2450 0%,
+    #453878 16%,
+    #6d55bd 34%,
+    #9f89e4 52%,
+    #d5caf7 68%,
+    #f6e5da 82%,
+    #ffffff 100%
+  );
+}
+
+/* Signature Bottom CTA Dawn Glow */
+.bg-cta-dawn {
+  background: radial-gradient(75% 110% at 50% 100%, #e7ddf9 0%, #f9ece4 42%, #ffffff 80%);
+}
+
+/* Dark Cosmic Hindsight Engine Backdrop */
+.bg-hindsight-night {
+  background:
+    radial-gradient(60% 45% at 50% 38%, rgba(141, 111, 222, 0.32), transparent 72%),
+    radial-gradient(35% 30% at 22% 20%, rgba(109, 85, 189, 0.22), transparent 65%),
+    radial-gradient(35% 30% at 80% 75%, rgba(240, 136, 62, 0.14), transparent 65%),
+    #100d1d;
+}
+
+/* Starfield subtle dots */
+.bg-starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 28% 72%, rgba(217, 207, 250, 0.5), transparent),
+    radial-gradient(1px 1px at 44% 25%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 67% 14%, rgba(235, 229, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 82% 48%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 91% 82%, rgba(255, 195, 135, 0.4), transparent),
+    radial-gradient(1px 1px at 19% 88%, rgba(255, 255, 255, 0.4), transparent);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Native dialog scroll lock & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(16, 15, 18, 0.48);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
